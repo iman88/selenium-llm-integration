@@ -93,7 +93,7 @@ By default the **AI calls are mocked**: `mvn test` needs no Ollama and no API ke
 same answer every run. The web page stays live.
 
 ```bash
-# Full suite, AI mocked (default): 21 tests
+# Full suite, AI mocked (default), headless browser (-Dheadless=false to watch): 21 tests
 mvn test
 
 # Full suite against the real models (Ollama running + OPENAI_API_KEY set)
