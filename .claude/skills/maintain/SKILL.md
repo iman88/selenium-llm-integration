@@ -12,6 +12,9 @@ The README section "🔄 Maintenance & planned updates" is the checklist. Work t
      `https://repo1.maven.org/maven2/<group path>/<artifact>/maven-metadata.xml` (skip alpha, beta, RC, M).
    - Java support dates: https://endoflife.date/api/eclipse-temurin.json (stay on an LTS).
    - AI models: that OpenAI `gpt-4o` and Ollama `qwen2.5-coder:3b` still exist, and whether a newer one fits.
+   - Known vulnerabilities, transitive ones included: `osv-scanner scan source -L pom.xml` (OSV-Scanner,
+     https://github.com/google/osv-scanner). Fix with a newer direct dependency, or pin the transitive version in
+     `<dependencyManagement>`; drop such a pin once the direct dependency brings a fixed version.
 2. **Apply one update at a time**, each as its own change:
    - change the version property in `pom.xml` (exact versions only, never ranges or pre-releases);
    - `mvn clean test` must be green (the AI is mocked by default, so no key or Ollama is needed);

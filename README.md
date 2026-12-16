@@ -190,7 +190,8 @@ When a test fails, `TestListener` asks the AI (Ollama, qwen2.5-coder:3b) to expl
 | Java | 21 LTS (local 21.0.11) | Supported until Dec 2029 | None for now. Java 25 LTS is the next move | ✅ |
 | Selenium | 4.52.0 | Released about monthly | Move up every 3 months; check the healing tests still find the page | Within 3 months |
 | TestNG / maven-surefire-plugin | 7.12.0 / 3.5.6 | — | Stay on surefire 3.5.x: 3.6.x drops `suiteXmlFiles`, and the suite runs from `testng.xml` | ✅ |
-| WebDriverManager | 6.4.0 | — | Selenium Manager already finds drivers; check whether it is still needed, and drop it if not | Plan |
+| Known vulnerabilities | OSV-Scanner on `pom.xml`: 0 (2026-12-16; was 19, 10 high: jackson 2.20.1 and httpcomponents 5.4 via WebDriverManager). jackson 2.21.10, httpcore5 5.4.4 and httpclient5 5.6.6 are pinned in `<dependencyManagement>` | — | Every quarter: rerun the scan; drop the pins once WebDriverManager brings fixed versions | Next quarterly update |
+| WebDriverManager | 6.4.1 | — | Selenium Manager already finds drivers; check whether it is still needed, and drop it if not | Plan |
 | OkHttp (OpenAI client) | 4.12.1 (last 4.x) | — | 5.5.1 is out (major): move after reading its migration notes | Plan |
 | Apache HttpClient (Ollama client) | 4.5.14 (last 4.x) | 4.x gets no new features | Move to HttpClient 5 (5.6.5), or to Java's own `java.net.http.HttpClient` and drop the dependency | Plan |
 | Gson / WireMock / compiler plugin | 2.15.0 / 3.13.2 / 3.16.0 | WireMock 4 is still beta | None | ✅ |
